@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acesso Aviator</title>
+
+<style>
+:root{
+  --gold1:#f0c75e;
+  --gold2:#b38b2e;
+  --fire1:#ff0000;
+  --fire2:#ff7a00;
+  --fire3:#ffd000;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, var(--gold1), var(--gold2));
+  color:#fff;
+  overflow-x:hidden;
+}
+
+.background-plane{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:260px;
+  opacity:0.08;
+  z-index:0;
+  pointer-events:none;
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  padding:32px 16px 24px;
+  text-align:center;
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 16px;
+  border-radius:20px;
+  background:rgba(0,0,0,.25);
+  font-size:13px;
+  margin-bottom:14px;
+}
+
+h1{
+  font-size:24px;
+  margin:8px 0 10px;
+}
+
+p{
+  font-size:15px;
+  opacity:.96;
+  margin:0 0 10px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  max-width:420px;
+  margin:14px auto 6px;
+}
+
+.card{
+  background:rgba(0,0,0,.25);
+  border-radius:14px;
+  padding:12px 10px;
+  font-size:13px;
+  line-height:1.25;
+}
+
+.card strong{display:block; margin-bottom:4px}
+
+.cta-wrap{
+  position:relative;
+  margin:26px auto 8px;
+  max-width:340px;
+}
+
+.cta{
+  position:relative;
+  display:block;
+  padding:20px 18px;
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:.5px;
+  color:#fff;
+  text-decoration:none;
+  border-radius:70px;
+  background: linear-gradient(45deg, var(--fire1), var(--fire2));
+  box-shadow:
+    0 0 18px rgba(255,60,0,.9),
+    0 0 38px rgba(255,120,0,.8),
+    inset 0 -4px 0 rgba(0,0,0,.25);
+  animation: pulse 1.2s infinite;
+}
+
+.cta::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:80px;
+  background: radial-gradient(closest-side, rgba(255,210,0,.8), rgba(255,120,0,.6), rgba(255,0,0,.0));
+  filter: blur(10px);
+  z-index:-1;
+  animation: flame 1.4s infinite alternate;
+}
+
+.sparks{
+  position:absolute;
+  inset:-10px;
+  pointer-events:none;
+}
+.sparks span{
+  position:absolute;
+  width:6px;height:6px;
+  background:var(--fire3);
+  border-radius:50%;
+  opacity:.8;
+  animation: spark 1.2s infinite;
+}
+.sparks span:nth-child(1){left:10%; top:50%; animation-delay:.1s}
+.sparks span:nth-child(2){left:30%; top:20%; animation-delay:.3s}
+.sparks span:nth-child(3){left:55%; top:70%; animation-delay:.5s}
+.sparks span:nth-child(4){left:75%; top:30%; animation-delay:.2s}
+.sparks span:nth-child(5){left:90%; top:60%; animation-delay:.4s}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+@keyframes flame{
+  from{opacity:.6}
+  to{opacity:1}
+}
+@keyframes spark{
+  0%{transform:translateY(0) scale(1); opacity:0}
+  30%{opacity:1}
+  100%{transform:translateY(-18px) scale(.3); opacity:0}
+}
+
+.footer{
+  font-size:12px;
+  opacity:.7;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-plane">✈️</div>
+
+<div class="container">
+  <div class="badge">Plataforma Interativa</div>
+
+  <h1>Acompanhe o Aviator com mais clareza</h1>
+  <p>
+    Interface dinâmica, dados visuais e 
+    <strong>benefícios de boas-vindas disponíveis após o registo</strong>, 
+    conforme regras da plataforma.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <strong>🎁 Bónus de Boas-Vindas</strong>
+      Benefícios iniciais para novos utilizadores. Aplicam-se termos.
+    </div>
+    <div class="card">
+      <strong>🔐 Segurança</strong>
+      Ambiente protegido, dados encriptados e acesso controlado.
+    </div>
+    <div class="card">
+      <strong>⚡ Levantamentos</strong>
+      Processamento rápido conforme regras da plataforma.
+    </div>
+    <div class="card">
+      <strong>📱 Acesso Imediato</strong>
+      Registo simples e otimizado para telemóvel.
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <div class="sparks">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <a href="https://tracking.olabet.co.mz/C.ashx?btag=a_819b_7c_&affid=793&siteid=819&adid=7&c=" class="cta">
+      REGISTA-SE AGORA
+    </a>
+  </div>
+
+  <div class="footer">
+    Apenas para maiores de 18 anos • Conteúdo informativo
+  </div>
+</div>
+
+</body>
+</html>
